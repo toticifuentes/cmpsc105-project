@@ -57,3 +57,25 @@ Create an `analysis.ipynb` notebook file to begin your analysis.
 
 ## Note: Keeping track of your work
 As you work on your analysis, it's important to keep track of your changes. Use GitHub to manage your work. In VS Code, you can use the Source Control panel to stage, commit, and push your changes to your forked repository.
+
+
+## Final report and reproducibility
+
+Read [findings.md](findings.md) for the final results, seven figures, reflection, and team contributions. [analysis.ipynb](analysis.ipynb) contains the full analysis; [proposal.md](proposal.md) preserves the original questions and plan.
+
+To reproduce the final report from the repository directory:
+
+1. Obtain the instructor-provided dataset through the [course project materials](https://allegheny-college-cmpsc-105-fall-2026.github.io/project/). Place it beside `analysis.ipynb` with the exact filename `engineering_trends.csv`. Keep it out of Git, as specified in the assignment.
+2. Create the tested Python environment and install the dependencies:
+
+   ```bash
+   uv venv --python 3.12
+   uv pip install -r requirements.txt
+   ```
+
+3. Open `analysis.ipynb` in VS Code with its Python and Jupyter extensions. Select this project's `.venv` Python kernel, restart it, and run all cells from the top. All cells depend on the initial data-loading and cleaning steps.
+4. The notebook creates `figures/` and exports all seven PNGs used by `findings.md`. Save the notebook after execution. Commit the notebook, report, and figures together; the raw CSV remains local.
+
+The final verification executed all 35 populated code cells in order in a fresh Python 3.12.16 process. It reproduced the reported primary and sensitivity-test results and independently checked both original-question cohorts against CSV records. `requirements.txt` records the package versions used for this verification.
+
+The dataset used has 30,903 rows and 212 columns. Its SHA-256 is `ad520b4d5d71f240141e63f0d6f81a3b1898cbdc69efe9ea985496533b15fc2c`.
